@@ -102,6 +102,10 @@ p, summary { text-wrap: pretty; }
 }
 #review > p:last-child, #review #envio-error { text-align: center; }
 
+/* 12. Formulario sin el título "Empecemos por vos": queda solo la
+   etiqueta "TU SOLICITUD" con su línea, más pegada a los campos. */
+.form-heading { padding-bottom: 12px; margin-bottom: 6px; }
+
 /* 9. Footer: isologo y "© 2026 Numereame" centrados, uno debajo del otro. */
 footer {
   flex-direction: column;
