@@ -266,7 +266,7 @@
   // Las palabras cortas (el, la, un, te, tu, de, y…) quedan pegadas a la
   // palabra siguiente con un espacio que no corta: nunca quedan solas al
   // final de una línea, en ningún ancho de pantalla.
-  var CORTAS = /(^|[\s (¿¡"“])(el|la|los|las|un|una|unos|y|o|e|u|a|de|del|en|que|tu|tus|te|se|ni|con|por|para|lo|al|mi|mis|su|sus|sin)[ \t\r\n]+/gi;
+  var CORTAS = /(^|[\s (¿¡"“])(el|la|los|las|un|una|unos|y|o|e|u|a|de|del|en|que|tu|tus|te|se|ni|con|por|para|lo|al|mi|mis|su|sus|sin)(,?)[ \t\r\n]+/gi;
   Array.prototype.forEach.call(
     document.querySelectorAll('h1, h2, h3, h4, p, summary, small, .quote, .strip, label'),
     function (el) {
@@ -274,7 +274,7 @@
       while ((n = w.nextNode())) {
         // Se repite hasta que no cambie: cubre cortas seguidas ("de tu", "en una").
         var t = n.data, antes;
-        do { antes = t; t = t.replace(CORTAS, '$1$2 '); } while (t !== antes);
+        do { antes = t; t = t.replace(CORTAS, '$1$2$3 '); } while (t !== antes);
         if (t !== n.data) n.data = t;
       }
     }
