@@ -160,8 +160,12 @@
     var out = $('reviewdata');
     out.textContent = '';
     Object.keys(campos).forEach(function (k) {
+      // Nombre del campo normal y la respuesta de la persona en negrita.
       var p = document.createElement('p');
-      p.textContent = document.querySelector('label[for="' + k + '"]').textContent + ': ' + valorVisible(k);
+      var dato = document.createElement('strong');
+      p.textContent = document.querySelector('label[for="' + k + '"]').textContent + ': ';
+      dato.textContent = valorVisible(k);
+      p.appendChild(dato);
       out.appendChild(p);
     });
   }

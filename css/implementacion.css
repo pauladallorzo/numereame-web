@@ -94,6 +94,14 @@ h1, h2, h3, h4, .quote, .strip, .practices-close p, .form-heading h3,
 }
 p, summary { text-wrap: pretty; }
 
+/* 11. Ventana "¿Está todo en orden?": botones uno debajo del otro,
+   centrados, con la frase final también centrada. */
+#review #enviar, #review #corregir {
+  display: block;
+  margin: 0 auto 10px;
+}
+#review > p:last-child, #review #envio-error { text-align: center; }
+
 /* 9. Footer: isologo y "© 2026 Numereame" centrados, uno debajo del otro. */
 footer {
   flex-direction: column;
