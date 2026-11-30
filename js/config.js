@@ -25,11 +25,11 @@ window.NUMEREAME_CONFIG = {
        'apps-script': envía al Google Apps Script de "url".
        Pasar de 'prueba' solo con la integración aprobada y probada.
        En el futuro se puede sumar otro destino en js/envio.js. */
-    modo: 'prueba',
+    modo: 'apps-script',
 
     /* URL de la aplicación web de Apps Script de Numereame (termina en /exec).
-       PENDIENTE: todavía no existe. */
-    url: '',
+       Guarda en la planilla "Numereame · Pedidos" (Drive de Paula). */
+    url: 'https://script.google.com/macros/s/AKfycbw7QJjC6o6KXKAk_cN-fbtTzG0YP_4B1whzeZMJVbzm9A89Uj6MtZ77-ALFAi77KvMI/exec',
 
     /* Sin respuesta en este tiempo: error y opción de reintentar. */
     esperaMaximaMs: 20000
@@ -41,7 +41,7 @@ window.NUMEREAME_CONFIG = {
     confirmacion: {
       titulo: '¡Ya casi te numereaste!',
       textoPrueba: 'Simulación completada. No se enviaron datos ni se generó un pedido.',
-      textoReal: 'PENDIENTE: texto de confirmación real a definir.'
+      textoReal: 'Recibí tu solicitud. En breve te escribo por WhatsApp para coordinar el pago y la entrega de tu informe.'
     },
 
     /* En la revisión, cuando no se escribió mensaje (texto del prototipo). */
