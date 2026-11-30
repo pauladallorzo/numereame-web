@@ -1,0 +1,53 @@
+/* ============================================================
+   NUMEREAME · Ajustes técnicos de implementación
+   Solo funcionamiento y estados que el prototipo no tenía
+   (errores de validación y de envío, envío en curso).
+   No cambia colores, tipografías, tamaños ni composición.
+   ============================================================ */
+
+/* 1. Imágenes optimizadas: <picture> no participa del diseño,
+   la <img> sigue siendo la pieza que el CSS aprobado encuadra. */
+picture { display: contents; }
+picture > source { display: none; }
+
+/* 2. Que nada oculto con "hidden" reaparezca por otra regla. */
+[hidden] { display: none !important; }
+
+/* 3. Mensajes de error (validación y envío). Mismo tamaño que
+   las notas del formulario, en el rojo ladrillo de la paleta. */
+.field-error {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.4;
+  color: #8E2207;
+  margin: 6px 0 0;
+}
+#form [aria-invalid="true"] { border-color: #8E2207; }
+#review .field-error { margin: 14px 0 0; font-size: 13px; }
+
+/* 4. Envío en curso: los botones no se pueden tocar dos veces. */
+button[disabled] { opacity: .65; cursor: progress; }
+
+/* 5. Campo trampa anti-spam: invisible para las personas. */
+.hp {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+}
+
+/* 6. Safari iOS: sin sombra interior nativa en los campos de texto. */
+input[type=text], input:not([type]), input[type=email], textarea { -webkit-appearance: none; }
+
+/* ============================================================
+   AJUSTES VISUALES APROBADOS POR PAULA (30/11/2026)
+   ============================================================ */
+
+/* 7. Ventana "¿Está todo en orden?": botones separados entre sí y
+   de la frase final; los datos, más juntos, para que la ventana
+   entre completa en el teléfono. */
+#review #reviewdata p { margin-bottom: 6px; }
+#review #reviewdata { margin-bottom: 18px; }
+#review #enviar, #review #corregir { margin: 0 10px 10px 0; }
+#review > p:last-child { margin: 8px 0 0; }
