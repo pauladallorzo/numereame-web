@@ -266,6 +266,34 @@
     document.title = 'Numereame';
   }
 
+  /* ---------- Header que aparece al subir ---------- */
+  // Al bajar se esconde; al subir (aunque sea un poco) vuelve a aparecer.
+  // Arriba de todo siempre se ve, sin sombra.
+  (function () {
+    var nav = document.querySelector('body > nav');
+    if (!nav) return;
+    var ultimo = window.pageYOffset, pendiente = false;
+    function actualizar() {
+      pendiente = false;
+      var y = Math.max(window.pageYOffset, 0);
+      var alto = nav.offsetHeight;
+      if (y <= alto) {
+        nav.classList.remove('nav-oculto', 'nav-flotando');
+      } else if (y > ultimo + 4) {
+        nav.classList.add('nav-oculto');
+      } else if (y < ultimo - 4) {
+        nav.classList.remove('nav-oculto');
+        nav.classList.add('nav-flotando');
+      } else {
+        return; // movimiento mínimo: no cambia nada ni actualiza la referencia
+      }
+      ultimo = y;
+    }
+    window.addEventListener('scroll', function () {
+      if (!pendiente) { pendiente = true; window.requestAnimationFrame(actualizar); }
+    }, { passive: true });
+  })();
+
   /* ---------- Cortes de línea prolijos ---------- */
   // Las palabras cortas (el, la, un, te, tu, de, y…) quedan pegadas a la
   // palabra siguiente con un espacio que no corta: nunca quedan solas al

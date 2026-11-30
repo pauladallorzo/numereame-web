@@ -106,6 +106,24 @@ p, summary { text-wrap: pretty; }
    etiqueta "TU SOLICITUD" con su línea, más pegada a los campos. */
 .form-heading { padding-bottom: 12px; margin-bottom: 6px; }
 
+/* 13. Header: se esconde al bajar y reaparece al subir (todas las
+   pantallas). El movimiento lo maneja js/main.js con la clase
+   "nav-oculto". Mismo fondo crema para que no se vea el contenido
+   detrás cuando queda flotando. */
+body > nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #F5EBDD;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+body > nav.nav-flotando { box-shadow: 0 2px 10px rgba(42, 30, 24, .12); }
+body > nav.nav-oculto { transform: translateY(-100%); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { body > nav { transition: none; } }
+/* Al ir a una sección desde el menú, el título no queda tapado por el header. */
+main [id] { scroll-margin-top: 90px; }
+@media (max-width: 700px) { main [id] { scroll-margin-top: 120px; } }
+
 /* 9. Footer: isologo y "© 2026 Numereame" centrados, uno debajo del otro. */
 footer {
   flex-direction: column;
