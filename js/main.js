@@ -272,9 +272,8 @@
   (function () {
     var nav = document.querySelector('body > nav');
     if (!nav) return;
-    var ultimo = window.pageYOffset, pendiente = false;
+    var ultimo = window.pageYOffset;
     function actualizar() {
-      pendiente = false;
       var y = Math.max(window.pageYOffset, 0);
       var alto = nav.offsetHeight;
       if (y <= alto) {
@@ -289,9 +288,7 @@
       }
       ultimo = y;
     }
-    window.addEventListener('scroll', function () {
-      if (!pendiente) { pendiente = true; window.requestAnimationFrame(actualizar); }
-    }, { passive: true });
+    window.addEventListener('scroll', actualizar, { passive: true });
   })();
 
   /* ---------- Cortes de línea prolijos ---------- */
